@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cuidado Adulto Mayor - Historial Médico Digital</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      header {
+        background: linear-gradient(135deg, #0d47a1 0%, #1976d2 100%);
+        color: white;
+        padding: 2rem 0;
+        text-align: center;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      header h1 {
+        font-size: 3rem;
+        margin-bottom: 0.5rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      header p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+      }
+
+      .hero {
+        padding: 4rem 0;
+        text-align: center;
+        background: white;
+        margin: 2rem 0;
+        border-radius: 15px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      }
+
+      .hero h2 {
+        color: #0d47a1;
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .hero p {
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+        color: #666;
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        padding: 2rem 0;
+      }
+
+      .feature-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      .feature-icon {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        display: block;
+      }
+
+      .feature-card h3 {
+        color: #0d47a1;
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .feature-card p {
+        color: #666;
+        line-height: 1.6;
+      }
+
+      .app-preview {
+        background: white;
+        padding: 3rem 0;
+        margin: 2rem 0;
+        border-radius: 15px;
+        text-align: center;
+      }
+
+      .app-preview h2 {
+        color: #0d47a1;
+        font-size: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      .phone-mockup {
+        display: inline-block;
+        background: #333;
+        padding: 20px;
+        border-radius: 30px;
+        margin: 0 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      .screen {
+        background: white;
+        width: 250px;
+        height: 450px;
+        border-radius: 20px;
+        padding: 20px;
+        font-size: 0.8rem;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .screen-header {
+        background: #0d47a1;
+        color: white;
+        padding: 10px;
+        text-align: center;
+        margin: -20px -20px 15px -20px;
+        border-radius: 20px 20px 0 0;
+      }
+
+      .patient-info {
+        background: #e3f2fd;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+      }
+
+      .app-button {
+        background: #1976d2;
+        color: white;
+        padding: 10px;
+        border: none;
+        border-radius: 5px;
+        width: 100%;
+        margin-bottom: 10px;
+        cursor: pointer;
+      }
+
+      .emergency-btn {
+        background: #d32f2f !important;
+        font-weight: bold;
+        margin-top: 20px;
+      }
+
+      .cta-section {
+        background: linear-gradient(135deg, #0d47a1 0%, #1976d2 100%);
+        color: white;
+        padding: 4rem 0;
+        text-align: center;
+        margin: 2rem 0;
+        border-radius: 15px;
+      }
+
+      .cta-button {
+        display: inline-block;
+        background: white;
+        color: #0d47a1;
+        padding: 1rem 2rem;
+        text-decoration: none;
+        border-radius: 30px;
+        font-weight: bold;
+        font-size: 1.1rem;
+        margin: 1rem 0.5rem;
+        transition: transform 0.3s ease;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-2px);
+      }
+
+      footer {
+        background: #333;
+        color: white;
+        text-align: center;
+        padding: 2rem 0;
+        margin-top: 3rem;
+      }
+
+      .developers {
+        background: #f5f5f5;
+        padding: 2rem 0;
+        text-align: center;
+        border-radius: 15px;
+        margin: 2rem 0;
+      }
+
+      .developers h3 {
+        color: #0d47a1;
+        margin-bottom: 1rem;
+      }
+
+      @media (max-width: 768px) {
+        header h1 {
+          font-size: 2rem;
+        }
+
+        .hero h2 {
+          font-size: 2rem;
+        }
+
+        .phone-mockup {
+          margin: 10px 0;
+        }
+
+        .features {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <h1>🏥 Cuidado Adulto Mayor</h1>
+        <p>
+          Historial Médico Digital para el Cuidado Integral de Adultos Mayores
+        </p>
+      </div>
+    </header>
+
+    <div class="container">
+      <section class="hero">
+        <h2>Tecnología al Servicio de Nuestros Adultos Mayores</h2>
+        <p>
+          Una aplicación móvil diseñada especialmente para gestionar de manera
+          segura y eficiente el historial médico de adultos mayores,
+          proporcionando acceso rápido a información vital en situaciones de
+          emergencia.
+        </p>
+      </section>
+
+      <section class="features">
+        <div class="feature-card">
+          <span class="feature-icon">👨‍⚕️</span>
+          <h3>Historial Médico Completo</h3>
+          <p>
+            Acceso inmediato a información médica crucial como enfermedades
+            previas, cirugías, alergias y condiciones crónicas. Todo organizado
+            de manera clara y fácil de entender.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon">💊</span>
+          <h3>Gestión de Medicamentos</h3>
+          <p>
+            Control detallado de medicamentos actuales, dosis, horarios y
+            alertas de alergias farmacológicas. Información vital para médicos y
+            cuidadores.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon">🚨</span>
+          <h3>Sistema de Emergencias</h3>
+          <p>
+            Botón de emergencia inteligente que permite contactar rápidamente
+            con familiares o servicios de emergencia con solo 2 o 3 toques.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon">👥</span>
+          <h3>Información Personal</h3>
+          <p>
+            Datos básicos del paciente siempre disponibles: información de
+            contacto, tipo de sangre, medidas físicas y datos de identificación.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon">📱</span>
+          <h3>Interfaz Amigable</h3>
+          <p>
+            Diseñada pensando en adultos mayores con texto grande, colores
+            contrastantes y navegación intuitiva para facilitar su uso.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon">🔒</span>
+          <h3>Información Segura</h3>
+          <p>
+            Todos los datos médicos están protegidos y disponibles offline,
+            garantizando el acceso a la información incluso sin conexión a
+            internet.
+          </p>
+        </div>
+      </section>
+
+      <section class="app-preview">
+        <h2>Vista Previa de la Aplicación</h2>
+        <div
+          style="
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+          "
+        >
+          <div class="phone-mockup">
+            <div class="screen">
+              <div class="screen-header">
+                <strong>Cuidado Adulto Mayor</strong>
+              </div>
+              <div style="text-align: center; margin-bottom: 15px">
+                <strong style="color: #0d47a1"
+                  >⋆ INFORMACIÓN DEL PACIENTE ⋆</strong
+                >
+              </div>
+              <div class="patient-info">
+                <div><strong>Nombre:</strong> Juan Pérez</div>
+                <div><strong>Edad:</strong> 78 años</div>
+                <div><strong>Tipo Sangre:</strong> O+</div>
+                <div><strong>Estatura:</strong> 1.68 m</div>
+                <div><strong>Peso:</strong> 72 kg</div>
+              </div>
+              <button class="app-button">Ver Historial Médico</button>
+              <button class="app-button">Ver Medicamentos</button>
+              <button class="app-button emergency-btn">🚨 EMERGENCIA 🚨</button>
+              <div style="font-size: 0.7rem; color: green; margin-top: 10px">
+                2 toques: Contacto emergencia<br />
+                3 toques: Llamar 911
+              </div>
+            </div>
+          </div>
+
+          <div class="phone-mockup">
+            <div class="screen">
+              <div class="screen-header">
+                <strong>Historial Médico</strong>
+              </div>
+              <div
+                style="
+                  padding: 10px;
+                  background: #e3f2fd;
+                  border-radius: 8px;
+                  margin-top: 10px;
+                "
+              >
+                <div
+                  style="font-weight: bold; color: #0d47a1; margin-bottom: 8px"
+                >
+                  Historial Médico:
+                </div>
+                <div>• Diabetes tipo 2</div>
+                <div>• Hipertensión arterial</div>
+                <div>• Cirugía de cadera (2020)</div>
+                <div style="color: red">• Alergia al polen</div>
+              </div>
+              <div
+                style="
+                  padding: 10px;
+                  background: #e3f2fd;
+                  border-radius: 8px;
+                  margin-top: 10px;
+                "
+              >
+                <div
+                  style="font-weight: bold; color: #0d47a1; margin-bottom: 8px"
+                >
+                  Medicamentos:
+                </div>
+                <div>• Metformina 850mg (mañana)</div>
+                <div>• Losartán 50mg (noche)</div>
+                <div style="color: red">• Alergia: Penicilina</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-section">
+        <h2>¿Por qué Elegir Cuidado Adulto Mayor?</h2>
+        <p>
+          Nuestra aplicación está específicamente diseñada para las necesidades
+          únicas de los adultos mayores y sus familias.
+        </p>
+        <div style="margin: 2rem 0">
+          <h3>✓ Acceso rápido en emergencias</h3>
+          <h3>✓ Interfaz simple y clara</h3>
+          <h3>✓ Información médica centralizada</h3>
+          <h3>✓ Sin necesidad de internet</h3>
+        </div>
+        <a href="#" class="cta-button">Descargar App</a>
+        <a href="#" class="cta-button">Más Información</a>
+      </section>
+
+      <section class="developers">
+        <h3>Desarrollado por</h3>
+        <p><strong>Caren Romero • Karen Ocampo • Diego Castro</strong></p>
+        <p>
+          Estudiantes comprometidos con el bienestar de nuestros adultos mayores
+        </p>
+      </section>
+    </div>
+
+    <footer>
+      <div class="container">
+        <p>
+          &copy; 2024 Cuidado Adulto Mayor. Desarrollado con ❤️ para el cuidado
+          integral de nuestros adultos mayores.
+        </p>
+        <p>Tecnología .NET MAUI • Multiplataforma • Seguro y Confiable</p>
+      </div>
+    </footer>
+
+    <script>
+      // Animación simple para las cards
+      document.addEventListener("DOMContentLoaded", function () {
+        const cards = document.querySelectorAll(".feature-card");
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.style.opacity = "1";
+              entry.target.style.transform = "translateY(0)";
+            }
+          });
+        });
+
+        cards.forEach((card) => {
+          card.style.opacity = "0";
+          card.style.transform = "translateY(20px)";
+          card.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+          observer.observe(card);
+        });
+      });
+
+      // Simulación del botón de emergencia
+      let emergencyClicks = 0;
+      let lastClickTime = 0;
+
+      function simulateEmergency() {
+        const now = Date.now();
+        if (now - lastClickTime > 5000) {
+          emergencyClicks = 0;
+        }
+
+        emergencyClicks++;
+        lastClickTime = now;
+
+        if (emergencyClicks === 2) {
+          alert("🚨 EMERGENCIA\nLlamando a contacto de emergencia...");
+        } else if (emergencyClicks === 3) {
+          alert(
+            "🚨 EMERGENCIA\nLlamando al número de emergencias (911)\nEspere con calma mientras llega la ayuda..."
+          );
+          emergencyClicks = 0;
+        }
+      }
+
+      // Agregar evento al botón de emergencia en la demostración
+      document.addEventListener("DOMContentLoaded", function () {
+        const emergencyBtns = document.querySelectorAll(".emergency-btn");
+        emergencyBtns.forEach((btn) => {
+          btn.addEventListener("click", simulateEmergency);
+        });
+      });
+    </script>
+  </body>
+</html>
